@@ -1,10 +1,12 @@
-#include <bits/stdc++.h>
+#include <cstdlib>
+#include <iostream>
+#include <limits>
 using namespace std;
 
 int velha[3][3];
 int jogadas = 0;
 
-void reiniar(){
+void reiniciar(){
     int contador = 1;
 
     for(int i = 0; i < 3; i++){
@@ -71,20 +73,31 @@ bool verificarVitoria(){
     return false;
 }
 
+void limparEntrada(){
+    if(cin.eof()){
+        cout << endl;
+        exit(0);
+    }
+
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
 bool confirmar(){
     cout << "Deseja reiniciar o jogo? (S/N): ";
     char c;
     cin >> c;
-    
+    limparEntrada();
+
     if(c == 's' || c == 'S') return true;
     if(c == 'n' || c == 'N') return false;
 
     cout << "Resposta invalida!" << endl;
-    confirmar();
+    return confirmar();
 }
 
 int main(){
-    reiniar();
+    reiniciar();
     
     while(true){
         mostrarVelha();
@@ -94,10 +107,13 @@ int main(){
 
         cout << endl  << endl << "Jogador " << jogador << " (" << simbolo << "), escolha uma posicao: ";
         int resp, i, j;
-        cin >> resp;
-        
+        if(!(cin >> resp)){
+            limparEntrada();
+            resp = 0;
+        }
+
         if(!respostaValida(resp, i, j)){
-            cout << "Posição inválida ou já ocupada! Escolha outra posição." << endl;
+            cout << "Posicao invalida ou ja ocupada! Escolha outra posicao." << endl;
             continue;
         }
         
@@ -109,7 +125,7 @@ int main(){
 
             cout << endl << endl << "Parabens! Jogador " << jogador << " venceu!" << endl;
 
-            if(confirmar()) reiniar();
+            if(confirmar()) reiniciar();
             else break;
         }
 
@@ -117,7 +133,7 @@ int main(){
             mostrarVelha();
             cout << endl << "Empate! Nenhum jogador venceu!" << endl;
 
-            if(confirmar()) reiniar();
+            if(confirmar()) reiniciar();
             else break;
         }
     }
